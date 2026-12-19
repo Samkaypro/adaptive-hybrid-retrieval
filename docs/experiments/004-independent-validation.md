@@ -113,3 +113,48 @@ Generated artifacts remain under:
 
 This stage generates baseline rankings only.
 Independent effectiveness evaluation follows in 004C.
+
+## Baseline generation results (004B)
+
+Completed on 2026-12-19.
+
+- Corpus documents: 5,183
+- Total queries: 1,109
+- BM25 indexing errors: 0
+- BGE encoding batches: 162/162
+- BM25 retrieval rows: 1,088,902
+- BGE retrieval rows: 1,109,000
+- Dataset archive checksum: passed
+- Research revision: 8554ea4
+
+## Frozen-policy evaluation (004C)
+
+Apply the frozen coverage policy to all SciFact queries
+before opening test relevance judgments.
+
+The evaluation implementation:
+
+- Verifies the frozen policy against its original Git commit.
+- Verifies the recorded baseline artifact checksums.
+- Extracts lexical coverage from stored Lucene document vectors.
+- Persists routing decisions before reading test judgments.
+- Evaluates the 300 SciFact test queries.
+- Compares BM25, BGE, always-on RRF and adaptive RRF.
+- Computes fallback-aware random and matched-budget oracle references.
+- Computes paired bootstrap intervals using 2,000 resamples.
+- Uses 5,000 random allocations at the realized retrieval budget.
+
+Run from the repository root:
+
+    conda activate pyserini
+    export PYSERINI_ROOT="$HOME/Desktop/Development/Work/masters/pyserini"
+    python experiments/evaluate_scifact.py --self-test
+    python experiments/evaluate_scifact.py --pyserini-root "$PYSERINI_ROOT"
+
+The NFCorpus-calibrated policy must remain unchanged.
+No SciFact relevance-based threshold tuning is permitted.
+
+Dense invocation counts represent simulated retrieval usage,
+not measured end-to-end latency.
+
+Results: pending execution.
