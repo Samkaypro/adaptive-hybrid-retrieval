@@ -87,3 +87,29 @@ SciFact because query distributions differ.
 ## Results
 
 Pending independent evaluation.
+
+## SciFact baseline generation (004B)
+
+Generate the independent corpus and retrieval rankings using:
+
+    conda activate pyserini
+    caffeinate -i bash scripts/prepare_scifact.sh
+
+The script verifies the official BEIR archive checksum,
+preserves the frozen NFCorpus routing policy, and records
+input hashes and research code revisions.
+
+Retrieval configurations:
+
+- BM25 with stored Lucene document vectors.
+- BGE-base-en-v1.5 with mean pooling and L2 normalization.
+- CPU inference with batch size 32.
+- Retrieval depth of 1000.
+- No relevance-based tuning on SciFact.
+
+Generated artifacts remain under:
+
+    results/experiment-004/scifact-baselines/
+
+This stage generates baseline rankings only.
+Independent effectiveness evaluation follows in 004C.
