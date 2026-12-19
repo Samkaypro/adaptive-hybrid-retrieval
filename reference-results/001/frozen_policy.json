@@ -1,0 +1,15 @@
+{
+  "threshold": 0.1123247264021888,
+  "development_selection": {
+    "threshold": 0.1123247264021888,
+    "dense_calls": 237,
+    "dense_rate": 0.7314814814814815,
+    "ndcg10": 0.3343682098765432,
+    "feasible": true
+  },
+  "rrf_k": 60,
+  "max_depth": 1000,
+  "development_budget": 0.75,
+  "test_loss_target": 0.02,
+  "rule": "Call BGE and fuse iff normalized BM25 top-two score gap <= threshold"
+}

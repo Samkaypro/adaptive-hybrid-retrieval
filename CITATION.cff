@@ -1,0 +1,7 @@
+cff-version: 1.2.0
+message: "If you use this exploratory software, cite this repository and the underlying retrieval research."
+title: "Query-Adaptive Hybrid Retrieval"
+type: software
+authors:
+  - family-names: Kayode
+    given-names: Samuel

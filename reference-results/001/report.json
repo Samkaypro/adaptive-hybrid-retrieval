@@ -1,0 +1,83 @@
+{
+  "pyserini_revision": "3e71c1dbfd3f85238508d01ffd340c4586600def",
+  "inputs": {
+    "bm25": {
+      "path": "${PYSERINI_ROOT}/runs/run.beir-bm25.nfcorpus.txt",
+      "sha256": "c0c08cea3a43cae9b704677332744d1cbff35716f3d707c94b6ba00b135628dc"
+    },
+    "bge": {
+      "path": "${PYSERINI_ROOT}/runs/run.beir.bge-base-en-v1.5.nfcorpus.txt",
+      "sha256": "9e89cb3c389bf42e780533673d4bf40cb37f7fb515dda84671cbf05aee1bef72"
+    },
+    "dev_qrels": {
+      "path": "${PYSERINI_ROOT}/collections/nfcorpus/qrels/dev.tsv",
+      "sha256": "b1d38b5e8f78c4a5820bce2b7ec2db54911d7690dc601e76811846b211180bd8"
+    },
+    "test_qrels": {
+      "path": "${PYSERINI_ROOT}/collections/nfcorpus/qrels/test.tsv",
+      "sha256": "f8fba6ef3d4dd9c3a242a8ba4ae38276fc3622fce7dcbae764766d564542fd2a"
+    },
+    "queries": {
+      "path": "${PYSERINI_ROOT}/collections/nfcorpus/queries.jsonl",
+      "sha256": "d024e6621b84925d485ae473d316a0c3af31c62c8068a59fb29d22f7613aef2a"
+    },
+    "corpus": {
+      "path": "${PYSERINI_ROOT}/collections/nfcorpus/corpus.jsonl",
+      "sha256": "10cc83ef1826b1425e6a87090b5140b39b27755d5a27e48215a88611c899991f"
+    },
+    "jar": {
+      "path": "${PYSERINI_ROOT}/pyserini/resources/jars/anserini-2.4.1-SNAPSHOT-fatjar.jar",
+      "sha256": "53b98c38ef801452d5103b804a423256e452e94f00ed45d67c98fad2b437527e"
+    }
+  },
+  "dev_queries": 324,
+  "test_queries": 323,
+  "qrel_counts": {
+    "dev": 11385,
+    "test": 12334
+  },
+  "normalized_query_text_overlap": [
+    "are avocados good for you?"
+  ],
+  "missing_bm25_dev": 20,
+  "missing_bm25_test": 15,
+  "seed": 20261219,
+  "resamples": 2000,
+  "rrf_k": 60,
+  "depth": 1000,
+  "test_summary": {
+    "dense_calls": 219,
+    "queries": 323,
+    "dense_call_reduction": 0.32198142414860687,
+    "delta_ndcg10_vs_always_hybrid": -0.015500000000000014,
+    "paired_bootstrap_95pct_ci": [
+      -0.022867143962848297,
+      -0.008377352941176475
+    ],
+    "point_estimate_target_met": true,
+    "ci_lower_bound_above_loss_margin": false,
+    "random_matched_budget": {
+      "expected_ndcg10": 0.3556853176010505,
+      "central_95pct_random_draw_range": [
+        0.3495219117647059,
+        0.3616729256965944
+      ]
+    },
+    "adaptive_ndcg10": 0.3562520123839009,
+    "adaptive_minus_random_expected": 0.0005666947828504298,
+    "oracle_unconstrained_ndcg10": 0.3815931888544892,
+    "oracle_exact_matched_budget_ndcg10": 0.3815931888544892,
+    "bm25_vs_rrf_queries": {
+      "bm25_better": 45,
+      "rrf_better": 142,
+      "tie_at_reported_precision": 136
+    }
+  },
+  "limitations": [
+    "Offline replay, dense invocation count is a proxy, not measured latency or energy.",
+    "NFCorpus only; test baseline aggregates were previously observed. No independent confirmation on a new dataset.",
+    "Bootstrap resamples test queries with frozen policy and uses rounded trec_eval per-query values.",
+    "Random reference is matched on realized test call count; its interval describes random allocations, not a confidence interval.",
+    "Oracle uses test labels and is a hindsight bound only."
+  ]
+}

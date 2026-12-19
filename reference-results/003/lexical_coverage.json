@@ -1,0 +1,156 @@
+{
+  "experiment": "003: top-document IDF-weighted query coverage",
+  "inputs": {
+    "dev_csv_sha256": "58d0ca55d041d951d9f51cfab2b45ff0bde7645b516e5844dc0c200dd6524f9c",
+    "dev_bm25_run_sha256": "1c873fa124cb753a1bb0dc3bb4450290ed9f5fc7e96a9fe19848c91dd21d55cc",
+    "pyserini_revision": "3e71c1dbfd3f85238508d01ffd340c4586600def",
+    "index": "${PYSERINI_ROOT}/indexes/lucene.nfcorpus"
+  },
+  "index_metadata": {
+    "documents": 3633,
+    "distinct_index_terms": 22111,
+    "document_vectors_read": 271
+  },
+  "coverage_eligible_summary": {
+    "count": 291,
+    "min": 0.14800768960854196,
+    "mean": 0.7994087053008172,
+    "max": 1.0,
+    "exactly_one": 154
+  },
+  "augmented_minus_original_ridge": 0.0017151702786377676,
+  "scope": "development only; exploratory, grouped held-out folds; no test tuning",
+  "original_queries": 324,
+  "excluded_known_cross_split_text": 1,
+  "queries": 323,
+  "normalized_query_groups": 322,
+  "seed": 20261219,
+  "folds": 5,
+  "per_fold_budget": 0.75,
+  "dense_calls": 240,
+  "fallback_calls": 32,
+  "dense_call_reduction": 0.2569659442724458,
+  "ridge_alpha": 10.0,
+  "bm25_ndcg10": 0.2879448916408669,
+  "bge_ndcg10": 0.3492346749226006,
+  "always_rrf_ndcg10": 0.34688173374613,
+  "fallback_random_expected_ndcg10": 0.33352098904446126,
+  "random_allocation_central_95pct_range": [
+    0.32771764705882356,
+    0.33931764705882356
+  ],
+  "oracle_matched_fold_budget_ndcg10": 0.3611139318885449,
+  "methods": {
+    "low_gap": {
+      "ndcg10": 0.3321117647058824,
+      "delta_vs_fallback_random": -0.0014092243385788739,
+      "random_fraction_at_least_as_good": 0.681
+    },
+    "low_hit_count": {
+      "ndcg10": 0.33001640866873067,
+      "delta_vs_fallback_random": -0.0035045803757305927,
+      "random_fraction_at_least_as_good": 0.8726
+    },
+    "long_query": {
+      "ndcg10": 0.33381919504643964,
+      "delta_vs_fallback_random": 0.000298206001978385,
+      "random_fraction_at_least_as_good": 0.4592
+    },
+    "ridge_gain": {
+      "ndcg10": 0.3349727554179567,
+      "delta_vs_fallback_random": 0.0014517663734954223,
+      "random_fraction_at_least_as_good": 0.3254
+    },
+    "low_idf_coverage": {
+      "ndcg10": 0.3367495356037152,
+      "delta_vs_fallback_random": 0.0032285465592539198,
+      "random_fraction_at_least_as_good": 0.1502
+    },
+    "ridge_plus_coverage": {
+      "ndcg10": 0.33668792569659445,
+      "delta_vs_fallback_random": 0.00316693665213319,
+      "random_fraction_at_least_as_good": 0.1552
+    }
+  },
+  "fold_details": [
+    {
+      "fold": 1,
+      "queries": 65,
+      "fallback_calls": 11,
+      "discretionary_calls": 37,
+      "ndcg10": {
+        "low_gap": 0.27558923076923075,
+        "low_hit_count": 0.2856015384615384,
+        "long_query": 0.28886615384615383,
+        "ridge_gain": 0.2884338461538461,
+        "low_idf_coverage": 0.2806569230769231,
+        "ridge_plus_coverage": 0.2884338461538461
+      }
+    },
+    {
+      "fold": 2,
+      "queries": 65,
+      "fallback_calls": 2,
+      "discretionary_calls": 46,
+      "ndcg10": {
+        "low_gap": 0.32412615384615384,
+        "low_hit_count": 0.31979230769230776,
+        "long_query": 0.3366046153846154,
+        "ridge_gain": 0.3360523076923077,
+        "low_idf_coverage": 0.32989538461538465,
+        "ridge_plus_coverage": 0.3360523076923077
+      }
+    },
+    {
+      "fold": 3,
+      "queries": 65,
+      "fallback_calls": 6,
+      "discretionary_calls": 42,
+      "ndcg10": {
+        "low_gap": 0.31683384615384613,
+        "low_hit_count": 0.30372153846153843,
+        "long_query": 0.3111784615384615,
+        "ridge_gain": 0.3156061538461538,
+        "low_idf_coverage": 0.3111061538461538,
+        "ridge_plus_coverage": 0.31583999999999995
+      }
+    },
+    {
+      "fold": 4,
+      "queries": 64,
+      "fallback_calls": 4,
+      "discretionary_calls": 44,
+      "ndcg10": {
+        "low_gap": 0.36485,
+        "low_hit_count": 0.35450312500000003,
+        "long_query": 0.3534828125,
+        "ridge_gain": 0.3531796875,
+        "low_idf_coverage": 0.37253281250000003,
+        "ridge_plus_coverage": 0.347978125
+      }
+    },
+    {
+      "fold": 5,
+      "queries": 64,
+      "fallback_calls": 9,
+      "discretionary_calls": 39,
+      "ndcg10": {
+        "low_gap": 0.38040625,
+        "low_hit_count": 0.387728125,
+        "long_query": 0.3799765625,
+        "ridge_gain": 0.3826046875,
+        "low_idf_coverage": 0.390940625,
+        "ridge_plus_coverage": 0.396225
+      }
+    }
+  ],
+  "limitations": [
+    "Development data already used in Experiment 001; exploratory only.",
+    "Fixed held-out fold quotas assume batch allocation, not online routing.",
+    "The random range describes allocations, not sampling confidence intervals.",
+    "Per-query gains use rounded trec_eval output.",
+    "Dense calls are a proxy, not measured runtime; term-vector extraction adds overhead.",
+    "Repeated exploratory development probes are not independent confirmation.",
+    "Top-document coverage measures lexical presence, not relevance or semantic coverage."
+  ]
+}

@@ -1,0 +1,5 @@
+# Recorded results
+
+These small snapshots preserve the exploratory results reported on 2026-12-19. They are not newly executed experiments. Experiment 001's report comes from the original uploaded research-analysis ZIP; the summary and frozen policy are transcribed from the author's terminal output. Experiment 002's JSON comes from the earlier development probe and agrees with the author's reported local run. Experiment 003's JSON is parsed from the author's terminal output. Local absolute paths are replaced by `${PYSERINI_ROOT}`; SHA-256 values are unchanged. The fallback diagnostic JSON is regenerated from the uploaded per-query CSVs using the supplied diagnostic script.
+
+Raw runs, corpus data, qrels, per-query CSVs and model files remain local. Recreate them using [the setup guide](../docs/setup.md) and the individual experiment pages. The actual result folders are not tracked. Preserve these reference snapshots; future runs should have new output paths and separately labelled snapshots. Do not interpret development scores as independent test results.

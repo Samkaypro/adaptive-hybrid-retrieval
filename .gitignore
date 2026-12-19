@@ -1,0 +1,26 @@
+# Generated experiment outputs; curated summaries live in reference-results/.
+/results/
+/collections/
+/indexes/
+/runs/
+/encode/
+/models/
+/checkpoints/
+/data/
+*.trec
+*.qrels
+*.jar
+*.zip
+*.tar.gz
+*.log
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+.DS_Store
+.idea/
+.vscode/
+.ipynb_checkpoints/
