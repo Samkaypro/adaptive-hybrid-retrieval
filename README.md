@@ -21,6 +21,7 @@ Initial exploratory target: at least 25% fewer dense calls with at most 0.02 abs
 - [002 — Lightweight feature-based routing](docs/experiments/002-feature-routing.md)
 - [003 — IDF-weighted query term coverage](docs/experiments/003-lexical-coverage.md)
 - [004 — Independent SciFact validation](docs/experiments/004-independent-validation.md)
+- [004D — Cross-collection failure analysis](docs/experiments/004d-coverage-shift.md)
 - [Research protocol and next experiment](docs/research-plan.md)
 - [References](docs/references.md)
 - [Reproduction log](docs/reproduction-log.md)
@@ -73,6 +74,31 @@ test queries. The frozen routing threshold therefore
 failed to transfer its intended invocation budget.
 
 See [Experiment 004](docs/experiments/004-independent-validation.md).
+
+### Experiment 004D: Coverage distribution shift
+
+| Metric | NFCorpus development | SciFact test |
+|---|---:|---:|
+| Mean query length | 3.38 | 12.51 |
+| Median query length | 2 | 12 |
+| Mean lexical coverage | 0.7994 | 0.6589 |
+| Complete coverage rate | 52.92% | 5.33% |
+| Spearman: length vs coverage | -0.7435 | -0.1754 |
+| Spearman: coverage vs RRF gain | -0.1266 | -0.2222 |
+
+The post-hoc analysis identifies a substantial difference
+in lexical coverage distributions across collections.
+
+The fixed threshold did not transfer its intended
+dense invocation budget. Query length may contribute
+to this difference, but the analysis does not establish
+a causal explanation.
+
+![Coverage distribution](reference-results/004/diagnostics/coverage_distribution.png)
+
+![Budget transfer](reference-results/004/diagnostics/budget_transfer.png)
+
+See the [complete diagnostic analysis](reference-results/004/diagnostics/README.md).
 
 ## Reproduce
 
@@ -131,8 +157,8 @@ Experiments 001-004 have been completed. Independent
 SciFact validation maintained effectiveness but did not
 meet the dense invocation reduction target.
 
-The next step is a descriptive analysis of cross-collection
-coverage distributions and routing failure cases.
+The cross-collection failure analysis has been completed.
+The next step is consolidation into an academic research report.
 
 Live latency measurements, clean-machine reproduction,
 and peer review remain outstanding.

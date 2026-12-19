@@ -8,8 +8,8 @@ These are author-reported local runs, not independent third-party reproductions.
 | 2026-12-19 | [@samkaypro](https://github.com/samkaypro) | [001 diagnostic](experiments/001-score-gap.md#diagnostic-follow-up-match-the-fallback) | Completed; fallback-aware random exceeds adaptive | Original per-query CSVs |
 | 2026-12-19 | [@samkaypro](https://github.com/samkaypro) | [002](experiments/002-feature-routing.md) | Completed; grouped development results reproduced locally | `results/experiment-002/` |
 | 2026-12-19 | [@samkaypro](https://github.com/samkaypro) | [003](experiments/003-lexical-coverage.md) | Completed; original ridge check passed; lexical coverage inconclusive | `results/experiment-003/` |
-
 | 2026-12-19 | [@samkaypro](https://github.com/samkaypro) | [004](experiments/004-independent-validation.md) | Completed; effectiveness retained; reduction target not met | `results/experiment-004/scifact-evaluation/` |
+| 2026-12-19 | [@samkaypro](https://github.com/samkaypro) | [004D](experiments/004d-coverage-shift.md) | Completed; [0e66b74](https://github.com/Samkaypro/adaptive-hybrid-retrieval/commit/0e66b743ee00be71c056d510b1c6b067f1c42c54) | `results/experiment-004/coverage-shift-complete/` |
 
 ## Future entry format
 
