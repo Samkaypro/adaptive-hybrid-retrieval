@@ -101,4 +101,3 @@ Experiment 004D uses Matplotlib 3.11.2.
 Install if required:
 
     python -m pip install matplotlib==3.11.2
-

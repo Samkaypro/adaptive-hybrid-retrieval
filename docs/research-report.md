@@ -2,8 +2,8 @@
 
 ## An empirical study of lexical coverage and dense invocation budgets
 
-**Samuel Kayode (@samkaypro)** · Independent research report · 19 December 2026  
-**Status:** Working manuscript for author review; not peer reviewed.  
+**Samuel Kayode (@samkaypro)** · Independent research report · 19 December 2026
+**Status:** Working manuscript for author review; not peer reviewed.
 **Experimental record:** [GitHub snapshot b5abbca](https://github.com/Samkaypro/adaptive-hybrid-retrieval/tree/b5abbcadee6d6828cbb50b2dd09e709866ccf582)
 
 ## Abstract
