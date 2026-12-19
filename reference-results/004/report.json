@@ -1,0 +1,61 @@
+{
+  "experiment": "004C",
+  "dataset": "BEIR SciFact test",
+  "research_revision": "fc0903f3e1019e2288b0fb93af3af4cd5c6f0d06",
+  "baseline_revision": "8554ea4eb62e3309ba2a6ccfc6d23723a0b49cd4",
+  "pyserini_revision": "3e71c1dbfd3f85238508d01ffd340c4586600def",
+  "policy_commit": "ef52029fc5489fe8b451224bc5707933173e5c83",
+  "policy_sha256": "078c674833413a2e3c78ee965b708fa0341dc4af9ee994607bcea43843067b39",
+  "all_query_decisions_sha256": "c2ccd30d0ae5934aa83f651456e5da1554f5223f6b4016e28e7b2e6614caac9f",
+  "input_checksums": [
+    "536e14446a0ba56ed1398ab1055f39fe852686ecad24a6306c80c490fa8e0165  scifact.zip",
+    "dec31c8182f3d744c7d2c09423756fd1d17cbef75808db13ba01cc0aab4d1ac6  scifact/corpus.jsonl",
+    "8ff84a7c903f722981cd8d595c022660140c51867b27608a6d4910db86080313  scifact/queries.jsonl",
+    "33eba74eced37c215206804f188f20663b13436f901bd1a09f607cda836074e0  scifact/queries.tsv",
+    "23d35165686a6582749e54999c73def66dacb8cd6225d617af18c9e401cfe121  runs/bm25.scifact.trec",
+    "8e856b970e1dc81a1f84d726e10ae74d5a1414eee12cad95964b242734fdef48  runs/bge.scifact.trec"
+  ],
+  "test_qrels_sha256": "0864bb985e0ca2367ba217977e72004d549054b2b06666ed9d4825ac7c21284c",
+  "jar_sha256": "53b98c38ef801452d5103b804a423256e452e94f00ed45d67c98fad2b437527e",
+  "queries": 300,
+  "qrel_pairs": 339,
+  "index_documents": 5183,
+  "distinct_terms": 28865,
+  "dense_calls": 290,
+  "dense_call_reduction": 0.033333333333333326,
+  "coverage_one_eligible_test": 16,
+  "delta_ndcg10_vs_rrf": 0.0006496666666666666,
+  "paired_bootstrap_95pct_ci_vs_rrf": [
+    -0.0016730000000000004,
+    0.003691
+  ],
+  "delta_ndcg10_vs_bge": -0.011140333333333332,
+  "paired_bootstrap_95pct_ci_vs_bge": [
+    -0.03433498333333333,
+    0.011416499999999972
+  ],
+  "point_targets_met": false,
+  "noninferiority_ci_criterion_met": true,
+  "fallback_aware_random": {
+    "mandatory_calls": 0,
+    "discretionary_calls": 290,
+    "expected_ndcg10": 0.7347317333333333,
+    "central_95pct_random_allocation_range": [
+      0.7304603083333333,
+      0.739273
+    ],
+    "random_fraction_at_least_as_good": 0.111,
+    "adaptive_minus_random_expected": 0.0025745999999999825,
+    "fallback_aware_exact_budget_oracle_ndcg10": 0.7557673333333333
+  },
+  "seed": 20261219,
+  "random_draws": 5000,
+  "bootstrap_resamples": 2000,
+  "limitations": [
+    "Offline replay of precomputed rankings; no measured latency savings.",
+    "Bootstrap uses rounded trec_eval values and treats queries as sampling units.",
+    "Random allocation range is conditional on the realized test budget, not a generalization confidence interval.",
+    "Hindsight oracle uses test relevance judgments; not deployable.",
+    "Single independent corpus does not establish universal generalization."
+  ]
+}

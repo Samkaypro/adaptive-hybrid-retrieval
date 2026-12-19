@@ -20,6 +20,7 @@ Initial exploratory target: at least 25% fewer dense calls with at most 0.02 abs
 - [001 — Normalized BM25 score-gap routing](docs/experiments/001-score-gap.md)
 - [002 — Lightweight feature-based routing](docs/experiments/002-feature-routing.md)
 - [003 — IDF-weighted query term coverage](docs/experiments/003-lexical-coverage.md)
+- [004 — Independent SciFact validation](docs/experiments/004-independent-validation.md)
 - [Research protocol and next experiment](docs/research-plan.md)
 - [References](docs/references.md)
 - [Reproduction log](docs/reproduction-log.md)
@@ -52,6 +53,26 @@ Score-gap routing avoided 104 dense calls (32.20%), but did not outperform the f
 | Matched-budget hindsight oracle | 0.361114 | 240 |
 
 IDF coverage is the strongest observed lightweight priority signal in this development probe, but the improvement is small and falls within the central 95% random-allocation range. These are exploratory, not independent confirmation or proof of statistical superiority. The fixed per-fold quotas are offline batch allocations; dense-call counts are not measured latency.
+
+### Experiment 004: Independent SciFact test
+
+| Method | nDCG@10 | R@100 | R@1000 | Dense calls |
+|---|---:|---:|---:|---:|
+| BM25 | 0.6789 | 0.9253 | 0.9767 | 0 |
+| BGE | 0.7484 | 0.9700 | 0.9933 | 300 |
+| Always-on RRF | 0.7367 | 0.9800 | 0.9933 | 300 |
+| Adaptive | 0.7373 | 0.9800 | 0.9933 | 290 |
+
+The frozen coverage policy maintained effectiveness
+relative to RRF but avoided only 3.33% of dense calls,
+missing the predefined 25% reduction target.
+
+Complete lexical coverage occurred in 52.92% of eligible
+NFCorpus development queries but only 5.33% of SciFact
+test queries. The frozen routing threshold therefore
+failed to transfer its intended invocation budget.
+
+See [Experiment 004](docs/experiments/004-independent-validation.md).
 
 ## Reproduce
 
@@ -106,6 +127,14 @@ Run the reproduction commands from the repository root.
 
 ## Research status
 
-The three exploratory experiments have been executed on the author's machine. Independent dataset confirmation, live latency measurements, and peer review have not been completed. The next proposed step is to freeze the low-coverage policy before evaluating a fresh corpus rather than repeatedly optimize on NFCorpus. See [research plan](docs/research-plan.md).
+Experiments 001-004 have been completed. Independent
+SciFact validation maintained effectiveness but did not
+meet the dense invocation reduction target.
+
+The next step is a descriptive analysis of cross-collection
+coverage distributions and routing failure cases.
+
+Live latency measurements, clean-machine reproduction,
+and peer review remain outstanding.
 
 Implementation and documentation were developed with AI assistance; the author is responsible for reviewing the code, reproducing experiments and interpreting the findings. See the upstream [Pyserini](https://github.com/castorini/pyserini) and [Anserini](https://github.com/castorini/anserini) projects and the [literature](docs/references.md) for their original work. Do not redistribute datasets or model weights without checking their terms. This repository does not grant a license to third-party assets.

@@ -23,3 +23,25 @@ Before a new experiment: write the question, hypothesis, data split, decision ru
 ## Publication and attribution
 
 Independent exploratory work; no supervisor approval, affiliation or paper acceptance is implied. Code and docs were developed with AI assistance. Review licensing and provenance before making the repository public; keep raw benchmark assets local until redistribution terms are verified.
+
+## Experiment 004 decision: 2026-12-19
+
+Independent SciFact validation is complete.
+
+The frozen lexical coverage policy achieved a 3.33%
+dense invocation reduction, below the 25% target.
+
+Ranking effectiveness relative to RRF was maintained,
+but predictable cross-collection budget transfer was
+not established.
+
+SciFact is now an inspected evaluation collection.
+Any subsequent parameter tuning on SciFact must be
+reported as exploratory rather than independent validation.
+
+The next investigation will characterize coverage
+distribution differences and routing failure cases
+without modifying the frozen policy.
+
+A full live latency benchmark is deferred until its
+research value is established.

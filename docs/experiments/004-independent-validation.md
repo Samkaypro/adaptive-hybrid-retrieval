@@ -1,6 +1,6 @@
 # Experiment 004: Independent validation
 
-Status: Proposed; independent evaluation not yet executed.
+Status: Completed on 2026-12-19.
 
 ## Research question
 
@@ -157,4 +157,71 @@ No SciFact relevance-based threshold tuning is permitted.
 Dense invocation counts represent simulated retrieval usage,
 not measured end-to-end latency.
 
-Results: pending execution.
+Results: completed; see the findings below.
+
+## Independent evaluation results
+
+Completed on 2026-12-19.
+
+Research revision: fc0903f3e1019e2288b0fb93af3af4cd5c6f0d06
+
+The frozen policy was evaluated on 300 SciFact test
+queries without relevance-based recalibration.
+
+| Method | nDCG@10 | R@100 | R@1000 | Dense calls |
+|---|---:|---:|---:|---:|
+| BM25 | 0.6789 | 0.9253 | 0.9767 | 0 |
+| BGE | 0.7484 | 0.9700 | 0.9933 | 300 |
+| Always-on RRF | 0.7367 | 0.9800 | 0.9933 | 300 |
+| Adaptive | 0.7373 | 0.9800 | 0.9933 | 290 |
+| Matched random (expected) | 0.734732 | - | - | 290 |
+| Matched-budget oracle | 0.755767 | - | - | 290 |
+
+### Statistical analysis
+
+- Dense invocation reduction: 3.33%.
+- Adaptive minus RRF nDCG@10: +0.000650.
+- Paired 95% bootstrap interval: [-0.001673, 0.003691].
+- Adaptive minus BGE nDCG@10: -0.011140.
+- Paired 95% bootstrap interval against BGE:
+  [-0.034335, 0.011416].
+- Improvement over expected matched random: +0.002575.
+- Random allocations matching or exceeding adaptive: 11.1%.
+
+The non-inferiority criterion against RRF was met.
+However, the combined effectiveness and dense invocation
+reduction target was not achieved.
+
+### Cross-collection coverage distribution
+
+NFCorpus development contained 154 completely covered
+queries among 291 eligible queries (52.92%).
+
+SciFact test contained 16 completely covered queries
+among 300 eligible queries (5.33%).
+
+Because the frozen coverage threshold was 1.0, incomplete
+coverage always triggered dense retrieval. At most 5.33%
+of SciFact queries could avoid dense retrieval under
+this rule, regardless of the hash tie-breaking cutoff.
+
+The results demonstrate that the fixed policy did not
+transfer its intended invocation budget across collections.
+
+Differences in query formulation are a possible explanation,
+but their contribution requires further analysis.
+
+### Conclusion
+
+The frozen lexical coverage policy maintained ranking
+effectiveness relative to RRF but did not achieve the
+predefined computational reduction target on SciFact.
+
+The evidence does not establish superiority over random
+routing or BGE alone. No latency reduction was measured.
+
+### Reference results
+
+- [Summary](../../reference-results/004/summary.csv)
+- [Evaluation report](../../reference-results/004/report.json)
+- [Frozen policy](../../configs/coverage-policy-v1.json)

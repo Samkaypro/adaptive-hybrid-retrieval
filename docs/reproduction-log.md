@@ -9,6 +9,8 @@ These are author-reported local runs, not independent third-party reproductions.
 | 2026-12-19 | [@samkaypro](https://github.com/samkaypro) | [002](experiments/002-feature-routing.md) | Completed; grouped development results reproduced locally | `results/experiment-002/` |
 | 2026-12-19 | [@samkaypro](https://github.com/samkaypro) | [003](experiments/003-lexical-coverage.md) | Completed; original ridge check passed; lexical coverage inconclusive | `results/experiment-003/` |
 
+| 2026-12-19 | [@samkaypro](https://github.com/samkaypro) | [004](experiments/004-independent-validation.md) | Completed; effectiveness retained; reduction target not met | `results/experiment-004/scifact-evaluation/` |
+
 ## Future entry format
 
 Add entries in chronological order after a run is verified. Include date, author, experiment, research code commit (seven-character link text with full hash in URL), upstream revisions, output/manifest path, and any discrepancy. Log the research code revision *before* execution, not the later results commit. Keep failures as well as successes. Record machine and environment changes in the relevant experiment page. Do not add an entry for an unexecuted experiment.
