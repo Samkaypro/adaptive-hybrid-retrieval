@@ -1,0 +1,115 @@
+{
+  "research_revision": "88177d6061007d427556ddbb5e178b8889f64a2f",
+  "experiment": "004D",
+  "scope": "post-hoc descriptive only; no policy changes",
+  "partial": false,
+  "input_sha256": {
+    "dev": "58d0ca55d041d951d9f51cfab2b45ff0bde7645b516e5844dc0c200dd6524f9c",
+    "sci": "a5d5a7fba39a1af7a7f821286e9598a0c3df2d810d048359754bf8de668c40f7",
+    "features": "581eda29b375675abcbad54faa5c66173e7d1fa2adab7ddd279ba6d8640603c7",
+    "topics": "33eba74eced37c215206804f188f20663b13436f901bd1a09f607cda836074e0"
+  },
+  "nfcorpus_dev": {
+    "queries": 323,
+    "rrf_wins": 156,
+    "bm25_wins": 48,
+    "ties": 119,
+    "mean_rrf_gain": 0.058936842105263156,
+    "query_words": {
+      "n": 323,
+      "mean": 3.3808049535603715,
+      "min": 1,
+      "q25": 1.0,
+      "median": 2.0,
+      "q75": 5.0,
+      "max": 15
+    },
+    "eligible": 291,
+    "fallback": 32,
+    "coverage": {
+      "n": 291,
+      "mean": 0.7994087053008075,
+      "min": 0.148007689609,
+      "q25": 0.5904762713955001,
+      "median": 1.0,
+      "q75": 1.0,
+      "max": 1.0
+    },
+    "complete": 154,
+    "complete_fraction": 0.5292096219931272,
+    "coverage_gain_spearman": -0.1265952544693934,
+    "length_coverage_spearman": -0.7435266603708647,
+    "coverage_groups": {
+      "complete": {
+        "n": 154,
+        "bm25_mean": 0.39136818181818184,
+        "rrf_mean": 0.4266149350649351,
+        "mean_rrf_gain": 0.03524675324675325
+      },
+      "incomplete": {
+        "n": 137,
+        "bm25_mean": 0.22795401459854014,
+        "rrf_mean": 0.2976343065693431,
+        "mean_rrf_gain": 0.06968029197080292
+      }
+    }
+  },
+  "scifact_test": {
+    "queries": 300,
+    "rrf_wins": 87,
+    "bm25_wins": 19,
+    "ties": 194,
+    "mean_rrf_gain": 0.057748,
+    "query_words": {
+      "n": 300,
+      "mean": 12.506666666666666,
+      "min": 4,
+      "q25": 9.0,
+      "median": 12.0,
+      "q75": 15.0,
+      "max": 29
+    },
+    "eligible": 300,
+    "fallback": 0,
+    "coverage": {
+      "n": 300,
+      "mean": 0.6588759510701867,
+      "min": 0.187027584619,
+      "q25": 0.5042501251655,
+      "median": 0.666103914261,
+      "q75": 0.813631842105,
+      "max": 1.0
+    },
+    "complete": 16,
+    "complete_fraction": 0.05333333333333334,
+    "coverage_gain_spearman": -0.222235664452064,
+    "length_coverage_spearman": -0.1754388356176065,
+    "coverage_groups": {
+      "complete": {
+        "n": 16,
+        "bm25_mean": 0.9741,
+        "rrf_mean": 0.96191875,
+        "mean_rrf_gain": -0.012181249999999998
+      },
+      "incomplete": {
+        "n": 284,
+        "bm25_mean": 0.6622781690140845,
+        "rrf_mean": 0.7239658450704225,
+        "mean_rrf_gain": 0.06168767605633803
+      }
+    }
+  },
+  "skipped": {
+    "count": 10,
+    "bm25_wins": 1,
+    "rrf_wins": 1,
+    "ties": 8,
+    "mean_bm25_minus_rrf": 0.019489999999999997,
+    "aggregate_ndcg_delta": 0.0006496666666666666
+  },
+  "limitations": [
+    "NFCorpus development versus SciFact test; dataset and split differences confounded.",
+    "Rounded per-query trec_eval values; descriptive correlations, not causal evidence.",
+    "No latency measurement or retuning."
+  ]
+}

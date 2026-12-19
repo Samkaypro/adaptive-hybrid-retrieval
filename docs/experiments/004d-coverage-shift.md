@@ -33,3 +33,9 @@ generates statistical summaries, figures and documentation.
 ## Results
 
 See the generated analysis after execution.
+
+## Recorded findings
+
+- [Full analysis and figures](../../reference-results/004/diagnostics/README.md)
+- [Statistical results](../../reference-results/004/diagnostics/analysis.json)
+- [Skipped query analysis](../../reference-results/004/diagnostics/skipped_queries.csv)
