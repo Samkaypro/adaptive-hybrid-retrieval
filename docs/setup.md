@@ -92,3 +92,13 @@ python -m pyserini.search.faiss \
 Expected corpus: 3,633 documents, 3,237 total query IDs, 324 development and 323 test query IDs. Experiment 001 reads original TSV qrels, converts them to TREC format and verifies the original test metrics (BM25 0.3218 / 0.2457 / 0.3704; BGE 0.3808 / 0.3441 / 0.6669 for nDCG@10 / R@100 / R@1000). It stops if they do not match.
 
 Model snapshot hashes for the BGE run and a full dependency lockfile were not captured in the supplied experimental evidence. Record those on a future controlled reproduction. Do not invent them.
+
+
+## Visualization dependency
+
+Experiment 004D uses Matplotlib 3.11.2.
+
+Install if required:
+
+    python -m pip install matplotlib==3.11.2
+

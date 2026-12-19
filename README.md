@@ -16,6 +16,8 @@ Initial exploratory target: at least 25% fewer dense calls with at most 0.02 abs
 
 ## Start here
 
+- [Research report (working manuscript)](docs/research-report.md)
+
 - [Environment and baseline reproduction](docs/setup.md)
 - [001 — Normalized BM25 score-gap routing](docs/experiments/001-score-gap.md)
 - [002 — Lightweight feature-based routing](docs/experiments/002-feature-routing.md)
