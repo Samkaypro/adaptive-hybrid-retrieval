@@ -111,7 +111,7 @@ def plot(d,s,out,full):
     ax.set_xticks(range(5),['[0,.25)','[.25,.5)','[.5,.75)','[.75,1)','1.0']);ax.set_xlabel('IDF-weighted coverage');ax.set_ylabel('Eligible queries (%)');ax.set_title('Coverage distribution');ax.legend(frameon=False);save(fig,'coverage_distribution')
     fig,ax=plt.subplots(figsize=(6.6,3.8)); skipped=[r for r in s if not r['call_dense']];ax.bar([r['qid'] for r in skipped],[r['bm25']-r['rrf'] for r in skipped]);ax.axhline(0,linewidth=.8);ax.set_xlabel('SciFact query ID');ax.set_ylabel('BM25 minus RRF nDCG@10');ax.set_title('Effect of skipping dense retrieval (10 queries)');save(fig,'skipped_queries')
     if full and all('words' in r for r in s):
-        fig,ax=plt.subplots(figsize=(6.6,3.8));ax.boxplot([[r['words'] for r in d],[r['words'] for r in s]],labels=['NFCorpus dev','SciFact test']);ax.set_ylabel('Whitespace-delimited words');ax.set_title('Query length distribution');save(fig,'query_lengths')
+        fig,ax=plt.subplots(figsize=(6.6,3.8));ax.boxplot([[r['words'] for r in d],[r['words'] for r in s]],tick_labels=['NFCorpus dev','SciFact test']);ax.set_ylabel('Whitespace-delimited words');ax.set_title('Query length distribution');save(fig,'query_lengths')
         fig,ax=plt.subplots(figsize=(6.6,3.8));
         for rows,label in [(d,'NFCorpus dev'),(s,'SciFact test')]:
             e=[r for r in rows if r['coverage'] is not None];ax.scatter([r['words'] for r in e],[r['coverage'] for r in e],alpha=.35,s=13,label=label)
